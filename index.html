@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Romantica - 4° Anniversario in Puglia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 1px,
+                transparent 1px,
+                transparent 20px
+            );
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: #34495e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-right: 1px solid #2c3e50;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: #3498db;
+        }
+        
+        .nav-tab.active {
+            background: #3498db;
+            border-bottom: 3px solid #e74c3c;
+        }
+        
+        .nav-tab:last-child {
+            border-right: none;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 40px 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Map Section */
+        .map-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .map-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .route-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .route-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .route-name {
+            font-weight: 600;
+            color: #2980b9;
+            font-size: 1.1rem;
+        }
+        
+        .route-distance {
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .route-description {
+            color: #5a6c7d;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        /* Budget Section */
+        .budget-container {
+            background: linear-gradient(135deg, #fff8dc 0%, #f0f8da 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px dashed #daa520;
+        }
+        
+        .budget-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #b8860b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .budget-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .budget-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+        }
+        
+        .budget-accommodation { border-left-color: #e74c3c; }
+        .budget-food { border-left-color: #f39c12; }
+        .budget-activities { border-left-color: #3498db; }
+        .budget-transport { border-left-color: #27ae60; }
+        
+        .budget-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .budget-item-name {
+            color: #5a6c7d;
+        }
+        
+        .budget-item-price {
+            font-weight: 600;
+            color: #27ae60;
+        }
+        
+        .budget-total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .budget-total h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .budget-per-person {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        /* Budget Interactive Styles */
+        .editable-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .editable-item:hover {
+            background: #e8f4f8;
+            border-color: #3498db;
+        }
+        
+        .budget-item-name-input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            color: #5a6c7d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+        
+        .budget-item-name-input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 2px #3498db;
+        }
+        
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .budget-item-price-input {
+            width: 80px;
+            text-align: right;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #27ae60;
+            background: white;
+        }
+        
+        .budget-item-price-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .currency {
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 0.9rem;
+        }
+        
+        .delete-item-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .delete-item-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+        
+        .add-item-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .add-item-btn:hover {
+            background: #229954;
+            transform: translateY(-1px);
+        }
+        
+        .total-item {
+            border-top: 1px solid #eee;
+            padding-top: 8px;
+            margin-top: 8px;
+            background: transparent !important;
+            border-left: none !important;
+        }
+        
+        .category-total {
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 1rem;
+        }
+        
+        /* Existing styles */
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h3 {
+            font-size: 1.3rem;
+            color: #34495e;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #e74c3c;
+            font-weight: 600;
+        }
+        
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .attraction-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #27ae60;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .photo-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .photo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .photo-button::before {
+            content: '📸';
+            font-size: 1rem;
+        }
+        
+        .attraction-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .attraction-card p {
+            font-size: 0.95rem;
+            color: #5a6c7d;
+            line-height: 1.5;
+        }
+        
+        .beaches-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .beach-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .beach-name {
+            font-weight: 600;
+            color: #2980b9;
+            margin-bottom: 8px;
+        }
+        
+        .beach-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .beach-distance {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: #e8f4f8;
+            border-radius: 12px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .beach-link {
+            display: inline-block;
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 15px;
+            border: 1px solid #fecaca;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+        
+        .beach-link:hover {
+            background: #fee2e2;
+            border-color: #f87171;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .highlight-box h4 {
+            color: #d35400;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .highlight-box p {
+            color: #8b4513;
+        }
+        
+        .food-section {
+            background: #fff8dc;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px dashed #daa520;
+            margin-top: 20px;
+        }
+        
+        .food-section h3 {
+            color: #b8860b;
+            border-left-color: #daa520;
+        }
+        
+        .food-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .destination-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .destination-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-right: 15px;
+        }
+        
+        .dates {
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                border-right: none;
+                border-bottom: 1px solid #2c3e50;
+            }
+            
+            .budget-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .route-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💕 Guida Romantica</h1>
+            <p>4° Anniversario in Puglia - Alberobello, Polignano a Mare & Salento</p>
+        </header>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="openTab(event, 'overview')">💕 Il Nostro Viaggio</button>
+            <button class="nav-tab" onclick="openTab(event, 'alberobello')">🏠 Alberobello</button>
+            <button class="nav-tab" onclick="openTab(event, 'polignano')">🌊 Polignano</button>
+            <button class="nav-tab" onclick="openTab(event, 'lecce')">🏖️ Lecce & Salento</button>
+            <button class="nav-tab" onclick="openTab(event, 'map')">🗺️ Guida Pratica</button>
+            <button class="nav-tab" onclick="openTab(event, 'budget')">💰 Budget</button>
+        </div>
+        
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <h3>🗓️ Il Nostro Itinerario Romantico</h3>
+                <div class="attractions-grid">
+                    <div class="attraction-card">
+                        <h4>🏠 18 Agosto - Alberobello</h4>
+                        <p><strong>Hotel:</strong> Tipico Resort, Via Brigata Regina 47<br>
+                        <strong>Highlights:</strong> Trulli UNESCO, Rione Monti, Trullo Sovrano<br>
+                        <strong>Cena:</strong> Puglianova ore 20:00 (prenotato per 2)</p>
+                    </div>
+                    <div class="attraction-card">
+                        <h4>🌊 19-21 Agosto - Polignano</h4>
+                        <p><strong>Hotel:</strong> Novantuno, Via Polimnia 91<br>
+                        <strong>Highlights:</strong> Centro storico, spiagge, grotte marine<br>
+                        <strong>Attività:</strong> Tour in barca (da prenotare!)</p>
+                    </div>
+                    <div class="attraction-card">
+                        <h4>🏖️ 21-22 Agosto - Salento</h4>
+                        <p><strong>Hotel:</strong> Palazzo Mandurino Luxury Relais, Zollino<br>
+                        <strong>Highlights:</strong> Spiagge paradisiache, Grotta Zinzulusa<br>
+                        <strong>Cena:</strong> Masseria tradizionale pugliese</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>🚗 Trasferimenti tra Hotel</h4>
+                <p><strong>Alberobello → Polignano:</strong> 50 km - 45 minuti<br>
+                <strong>Polignano → Zollino:</strong> 85 km - 1h 15 minuti<br>
+                <strong>Percorso:</strong> Via SS16 e SS613 attraverso Brindisi e Lecce<br>
+                <strong>Scenario:</strong> Dalla costa adriatica all'entroterra salentino</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>📱 Prenotazioni Urgenti</h4>
+                <p>• <strong>Tour in barca alle grotte</strong> - Booking.com (€40 p.p.)<br>
+                • <strong>Parcheggio San Vito</strong> - pugliamare.it<br>
+                • <strong>Cena in Masseria (Zollino)</strong> - Ricerca su Google/TheFork<br>
+                • <strong>Ristoranti vista mare</strong> - TheFork o cerca ispirazioni su Instagram e TikTok</p>
+            </div>
+        </div>
+        
+        <!-- Alberobello Tab -->
+        <div id="alberobello" class="tab-content">
+            <div class="destination-header">
+                <h2 class="destination-title">🏠 Alberobello</h2>
+                <span class="dates">18 Agosto</span>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Attrazioni Principali</h3>
+                <div class="attractions-grid">
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=alberobello+trulli+centro+storico+rione+monti+UNESCO&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>🏛️ Centro Storico - Rione Monti</h4>
+                        <p>Esplora il famoso quartiere dei Trulli, Patrimonio UNESCO dal 1996. Passeggia tra le caratteristiche case bianche con tetti conici costruiti con tecnica a secco senza malta.</p>
+                    </div>
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=trullo+sovrano+alberobello+museo&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>⛪ Trullo Sovrano</h4>
+                        <p>Il trullo più grande di Alberobello, oggi museo che racconta la storia e la cultura locale. Esempio notevole di costruzione a secco, una tecnica di costruzione preistorica ancora in uso.</p>
+                    </div>
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=rione+aia+piccola+alberobello+trulli+autentici&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>🛍️ Rione Aia Piccola</h4>
+                        <p>Il quartiere più autentico, meno turistico ma più caratteristico, perfetto per foto suggestive. Qui i trulli sono ancora abitati da famiglie locali.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🚶‍♂️ Itinerario Suggerito</h3>
+                <div class="highlight-box">
+                    <h4>Tour Completo della Città</h4>
+                    <p><strong>Durata:</strong> 3-4 ore | <strong>Difficoltà:</strong> Facile</p>
+                    <p>1. Inizia da Piazza del Popolo<br>
+                       2. Visita il Rione Monti (zona commerciale)<br>
+                       3. Esplora il Rione Aia Piccola (zona residenziale)<br>
+                       4. Sali al Trullo Sovrano<br>
+                       5. Concludi con una passeggiata nel centro</p>
+                </div>
+            </div>
+            
+            <div class="food-section">
+                <h3>🍽️ Specialità Gastronomiche</h3>
+                <div class="food-item">
+                    <strong>🥖 Focaccia Barese</strong> - Croccante e condita con pomodorini, olive e origano
+                </div>
+                <div class="food-item">
+                    <strong>🧀 Burrata di Andria</strong> - Fresca e cremosa, perfetta con pomodori locali
+                </div>
+                <div class="food-item">
+                    <strong>🍝 Orecchiette alle Cime di Rapa</strong> - Pasta tipica pugliese
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🍴 Ristorante Prenotato</h3>
+                <div class="attraction-card">
+                    <a href="https://www.google.com/search?q=puglianova+ristorante+alberobello&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                    <h4>🍽️ Puglianova</h4>
+                    <p><strong>📅 Prenotazione per Lun 18 - ore 20:00 per 2 persone</strong><br>
+                    🍴 Cucina moderna pugliese<br>
+                    ⭐ Altamente raccomandato per cene romantiche<br>
+                    <strong>Tip:</strong> Cerca ispirazioni su Instagram e TikTok per piatti instagrammabili</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Polignano Tab -->
+        <div id="polignano" class="tab-content">
+            <div class="destination-header">
+                <h2 class="destination-title">🌊 Polignano a Mare</h2>
+                <span class="dates">19-21 Agosto</span>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Attrazioni Principali</h3>
+                <div class="attractions-grid">
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=arco+marchesale+porta+grande+polignano+a+mare&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>🏛️ Arco Marchesale (Porta Grande)</h4>
+                        <p>Antico accesso che divideva la parte storica da quella nuova della città. Perfetto punto di partenza per la visita del centro storico.</p>
+                    </div>
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=terrazze+panoramiche+polignano+a+mare+strapiombo+sul+mare&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>🌅 Terrazze a Strapiombo</h4>
+                        <p>Numerosi punti panoramici mozzafiato che si affacciano sul mare cristallino. Ideali per foto e momenti romantici al tramonto.</p>
+                    </div>
+                    <div class="attraction-card">
+                        <a href="https://www.google.com/search?q=statua+domenico+modugno+polignano+a+mare+volare&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <h4>🎵 Statua di Domenico Modugno</h4>
+                        <p>Omaggio al grande cantautore polignanese, autore di "Nel blu dipinto di blu" (Volare). Punto simbolico della città con vista sul mare.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <a href="https://www.google.com/search?q=grotta+palazzese+polignano+a+mare+tour+barca&tbm=isch" target="_blank" class="photo-button">Vedi Foto del Tour</a>
+                <h4>⛵ Tour in Barca tra le Grotte</h4>
+                <p><strong>🎯 Imperdibile!</strong> Esplora la famosa Grotta Palazzese e altre grotte marine spettacolari.<br>
+                <strong>💰 Prezzo:</strong> €40 a persona | <strong>📱 Prenotazione:</strong> Su Booking.com<br>
+                <strong>⚠️ Importante:</strong> DEVE essere prenotato in anticipo!</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏖️ Spiagge e Calette</h3>
+                <div class="beaches-list">
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=lama+monachile+polignano+a+mare+spiaggia+scogliere&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🏖️ Lama Monachile</div>
+                        <div class="beach-description">La spiaggia principale di Polignano, visibile dalle terrazze del centro storico. Circondata da scogliere bianche con acque cristalline turchesi.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 7 minuti a piedi (550m)</div>
+                    </div>
+
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=cala+paura+polignano+a+mare+tramonto&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🌅 Cala Paura</div>
+                        <div class="beach-description">Perfetta per aperitivi al tramonto con vista mozzafiato. Un vero gioiello nascosto.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 5 minuti a piedi (400m)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=abbazia+san+vito+polignano+a+mare+spiaggia&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">⛪ Abbazia di San Vito</div>
+                        <div class="beach-description">Perfetta per un bagno tranquillo lontano dalla folla. Abbazia storica con spiaggia riservata.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 8 minuti in auto (6 km)</div>
+                        <a href="https://pugliamare.it/esperienze/parcheggio-custodito-a-polignano-a-mare-san-vito/" class="beach-link">🅿️ Parcheggio Prenotabile</a>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=porto+cavallo+polignano+a+mare+spiaggia&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🏖️ Porto Cavallo</div>
+                        <div class="beach-description">Spiaggia autentica e meno turistica, perfetta per chi cerca tranquillità. Acqua cristallina e atmosfera genuina.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 12 minuti in auto (8 km)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=port+alga+polignano+a+mare+piscine+naturali&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🌊 Port'Alga</div>
+                        <div class="beach-description">Famosa per le piscine naturali scavate nella roccia. Scenario spettacolare e unico, ideale per foto romantiche.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 15 minuti in auto (12 km)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=monopoli+porto+ghiacciolo+spiaggia&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">❄️ Porto Ghiacciolo (Monopoli)</div>
+                        <div class="beach-description">Caletta nascosta con acque turchesi incredibili. Nome curioso per una spiaggia dal fascino caraibico.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 18 minuti in auto (15 km)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=monopoli+cala+porto+bianco&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">⚪ Porto Bianco (Monopoli)</div>
+                        <div class="beach-description">Spiaggia di sabbia fine e mare cristallino. Più ampia e attrezzata, perfetta per una giornata di relax completo.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 20 minuti in auto (17 km)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="food-section">
+                <h3>🍽️ Specialità Gastronomiche</h3>
+                <div class="food-item">
+                    <strong>☕ Caffè Leccese</strong> - Con latte di mandorla, specialità locale imperdibile
+                </div>
+                <div class="food-item">
+                    <strong>🐟 Panino col Pesce (Pescaria)</strong> - Street food di mare freschissimo
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lecce & Salento Tab -->
+        <div id="lecce" class="tab-content">
+            <div class="destination-header">
+                <h2 class="destination-title">🏖️ Lecce & Salento</h2>
+                <span class="dates">21-22 Agosto</span>
+            </div>
+            
+            <div class="section">
+                <h3>🏨 Il Tuo Hotel di Charme</h3>
+                <div class="attraction-card">
+                    <a href="https://www.google.com/search?q=palazzo+mandurino+luxury+relais+zollino&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                    <h4>🏰 Palazzo Mandurino Luxury Relais</h4>
+                    <p><strong>📍 Indirizzo:</strong> Piazza San Pietro, 4, 73010 Zollino<br>
+                    <strong>💰 Prezzo:</strong> €95 per notte<br>
+                    <strong>✨ Charme:</strong> Palazzo storico nel cuore del Salento<br>
+                    <strong>🚗 Posizione strategica:</strong> A 20-30 minuti dalle spiagge più belle</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🏖️ Le Spiagge Paradisiache del Salento</h3>
+                <div class="beaches-list">
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=le+due+sorelle+torre+dell+orso+salento&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">👭 Le Due Sorelle - Torre dell'Orso</div>
+                        <div class="beach-description">Iconica spiaggia con i due faraglioni gemelli che emergono dal mare cristallino. Sabbia finissima dorata e acque turchesi mozzafiato.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 25 minuti in auto (20 km)</div>
+                    </div>
+
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=baia+dei+turchi+otranto+caraibi+salento&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🏝️ I Caraibi del Salento - Baia dei Turchi</div>
+                        <div class="beach-description">Una delle spiagge più belle d'Italia! Sabbia bianca finissima, mare color smeraldo e pineta profumata. Scenario da cartolina.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 30 minuti in auto (25 km)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=grotta+verde+marina+di+andrano&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">💚 Grotta Verde - Marina di Andrano</div>
+                        <div class="beach-description">Spettacolare grotta naturale con acque verde smeraldo. Accessibile solo via mare o con una breve camminata sugli scogli.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 35 minuti in auto (30 km)</div>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=grotta+della+zinzulusa+castro+salento&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🏛️ Grotta della Zinzulusa - Castro</div>
+                        <div class="beach-description">Meraviglia naturale con stalattiti e stalagmiti. Una delle grotte marine più famose d'Italia. Tour guidati disponibili.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 40 minuti in auto (35 km)</div>
+                        <a href="https://www.google.com/search?q=prenotazione+tour+grotta+zinzulusa" class="beach-link">🎫 Info Prenotazioni Tour</a>
+                    </div>
+                    
+                    <div class="beach-item">
+                        <a href="https://www.google.com/search?q=maldive+del+salento+pescoluse+torre+pali&tbm=isch" target="_blank" class="photo-button">Vedi Foto</a>
+                        <div class="beach-name">🏝️ Maldive del Salento - Pescoluse</div>
+                        <div class="beach-description">Sabbia bianchissima e mare turchese cristallino. Spiaggia attrezzata con tutti i servizi, perfetta per una giornata di puro relax.</div>
+                        <div class="beach-distance">📍 <strong>Dal tuo hotel:</strong> 1h 15 minuti in auto (65 km)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <a href="https://www.google.com/search?q=masserie+tradizionali+pugliesi+cena+romantica&tbm=isch" target="_blank" class="photo-button">Vedi Masserie</a>
+                <h4>🍽️ Cena Romantica in Masseria</h4>
+                <p><strong>🎯 Esperienza Imperdibile!</strong> Cena tradizionale pugliese in una masseria storica<br>
+                <strong>💰 Budget:</strong> €60-80 a persona per menu completo<br>
+                <strong>🍷 Include:</strong> Antipasti tipici, primi della tradizione, secondi di carne/pesce, dolci, vino locale<br>
+                <strong>📱 Prenotazione:</strong> Cerca "Masseria cena Zollino" su Google o TheFork<br>
+                <strong>✨ Atmosfera:</strong> Trulli, ulivi secolari, cucina a vista, musica dal vivo</p>
+            </div>
+            
+            <div class="section">
+                <h3>🗺️ Itinerario Consigliato per il Salento</h3>
+                <div class="attraction-card">
+                    <h4>🌅 Giorno 1 (21 Agosto) - Costa Adriatica</h4>
+                    <p><strong>Mattina:</strong> Arrivo e check-in al Palazzo Mandurino<br>
+                    <strong>10:00-13:00:</strong> Le Due Sorelle - Torre dell'Orso<br>
+                    <strong>13:00-15:00:</strong> Pranzo a Torre dell'Orso<br>
+                    <strong>15:00-18:00:</strong> Baia dei Turchi (Caraibi del Salento)<br>
+                    <strong>20:30:</strong> Cena romantica in Masseria</p>
+                </div>
+                <div class="attraction-card">
+                    <h4>🌊 Giorno 2 (22 Agosto) - Costa Ionica</h4>
+                    <p><strong>9:00-12:00:</strong> Grotta della Zinzulusa + Castro<br>
+                    <strong>12:00-14:00:</strong> Pranzo vista mare a Castro<br>
+                    <strong>14:00-17:00:</strong> Grotta Verde - Marina di Andrano<br>
+                    <strong>Opzionale:</strong> Maldive del Salento (se avete tempo extra)</p>
+                </div>
+            </div>
+            
+            <div class="food-section">
+                <h3>🍽️ Specialità del Salento</h3>
+                <div class="food-item">
+                    <strong>🥖 Puccia Salentina</strong> - Pane tradizionale farcito con olive, pomodori, mozzarella
+                </div>
+                <div class="food-item">
+                    <strong>🍝 Ciceri e Tria</strong> - Pasta mista (fritta e bollita) con ceci, piatto tipico salentino
+                </div>
+                <div class="food-item">
+                    <strong>🧀 Ricotta Forte</strong> - Formaggio piccante tipico, perfetto con focaccia
+                </div>
+                <div class="food-item">
+                    <strong>🍷 Primitivo e Negroamaro</strong> - Vini rossi locali di eccellenza
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map Tab -->
+        <div id="map" class="tab-content">
+            <div class="map-container">
+                <h2 class="map-title">🗺️ Guida Pratica Completa</h2>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">🏨 I Tuoi Hotel - Trasferimenti</div>
+                        <div class="route-distance">Tragitti Completi</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>📍 Alberobello → Polignano:</strong> 50 km - 45 minuti<br>
+                        <strong>🛣️ Percorso:</strong> Via SS172 attraverso la Valle d'Itria<br>
+                        <strong>🌅 Scenario:</strong> Vista sui trulli, ulivi secolari<br>
+                        <br>
+                        <strong>📍 Polignano → Zollino:</strong> 85 km - 1h 15 minuti<br>
+                        <strong>🛣️ Percorso:</strong> SS16 → SS613 via Brindisi-Lecce<br>
+                        <strong>🌅 Scenario:</strong> Dalla costa adriatica all'entroterra salentino<br>
+                        <strong>⛽ Benzina:</strong> Q8 a Brindisi (km 40 da Polignano)<br>
+                        <strong>⏰ Orario migliore:</strong> 9:00-10:00 per evitare traffico Lecce
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">🅿️ Parcheggi Strategici - Tutte le Destinazioni</div>
+                        <div class="route-distance">Soluzioni Ottimali</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>🏠 Alberobello:</strong><br>
+                        • Parcheggio Trulli (€2/h) - 200m dal centro storico<br>
+                        • Via Cadore (gratuito) - 400m dai Trulli<br>
+                        <br>
+                        <strong>🌊 Polignano a Mare:</strong><br>
+                        • Parcheggio Aldo Moro (€1.50/h) - 300m dal centro<br>
+                        • Via Conversano (€1/h) - accesso diretto Lama Monachile<br>
+                        • San Vito: <a href="https://pugliamare.it/" style="color: #3498db;">Parcheggio custodito prenotabile</a> (€8/giorno)<br>
+                        <br>
+                        <strong>🏖️ Salento - Spiagge:</strong><br>
+                        • <strong>Torre dell'Orso:</strong> Parcheggio gratuito sterrato (200m dalla spiaggia)<br>
+                        • <strong>Baia dei Turchi:</strong> €5/giorno, parcheggio ombreggiato<br>
+                        • <strong>Castro:</strong> Parcheggio centro €3/giorno + 500m a piedi<br>
+                        • <strong>Maldive del Salento:</strong> €8/giorno parcheggio attrezzato<br>
+                        <strong>💡 Tip:</strong> Usa EasyPark per pagamenti digitali
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">🏖️ Spiagge - Distanze e Accessi</div>
+                        <div class="route-distance">Da Tutti i Tuoi Hotel</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>🌊 DA HOTEL NOVANTUNO (Polignano):</strong><br>
+                        • <strong>Lama Monachile:</strong> 7 min a piedi (550m)<br>
+                        • <strong>Cala Paura:</strong> 5 min a piedi (400m)<br>
+                        • <strong>San Vito:</strong> 8 min auto (6 km) + €8 parcheggio<br>
+                        <br>
+                        <strong>🏖️ DA PALAZZO MANDURINO (Zollino):</strong><br>
+                        • <strong>Le Due Sorelle:</strong> 25 min auto (20 km) - Parcheggio gratuito<br>
+                        • <strong>Baia dei Turchi:</strong> 30 min auto (25 km) - €5 parcheggio<br>
+                        • <strong>Grotta Zinzulusa:</strong> 40 min auto (35 km) - €3 parcheggio<br>
+                        • <strong>Maldive Salento:</strong> 1h 15 min auto (65 km) - €8 parcheggio<br>
+                        <br>
+                        <strong>🌊 Condizioni Migliori:</strong> Mattina (8-11) per acque calme e meno folla
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">🍽️ Ristoranti e Prenotazioni Complete</div>
+                        <div class="route-distance">Timing Ottimale</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>✅ GIÀ PRENOTATO:</strong><br>
+                        • <strong>Puglianova (Alberobello):</strong> Lun 18/8 ore 20:00 per 2 persone<br>
+                        &nbsp;&nbsp;📍 Distanza dall'hotel: 600m a piedi (8 minuti)<br>
+                        <br>
+                        <strong>🎯 DA PRENOTARE (Polignano):</strong><br>
+                        • <strong>Antiche Mura:</strong> Vista mare, €35-45 p.p.<br>
+                        • <strong>Pescaria:</strong> Street food di mare, €15 p.p.<br>
+                        <br>
+                        <strong>🏖️ DA PRENOTARE (Salento):</strong><br>
+                        • <strong>Masseria tradizionale (Zollino):</strong> €60-80 p.p. menu completo<br>
+                        &nbsp;&nbsp;📱 Cerca "Masseria cena Zollino" su Google/TheFork<br>
+                        • <strong>Ristoranti Castro:</strong> Vista mare, €40-50 p.p.<br>
+                        • <strong>Torre dell'Orso:</strong> Chiringuito sulla spiaggia, €25-35 p.p.<br>
+                        <br>
+                        <strong>💡 Tip:</strong> Usa TheFork per prenotazioni, Instagram/TikTok per ispirazioni<br>
+                        <strong>⏰ Orari Strategici:</strong> Pranzo 13:00-14:30, Cena 20:30-21:00
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">🎯 Attrazioni - Timing e Biglietti Completo</div>
+                        <div class="route-distance">Orari Ottimali</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>🏠 ALBEROBELLO:</strong><br>
+                        • <strong>Rione Monti:</strong> 8:00-10:00 (meno folla, luce migliore)<br>
+                        • <strong>Trullo Sovrano:</strong> €3 p.p., aperto 9:30-19:30<br>
+                        <br>
+                        <strong>🌊 POLIGNANO:</strong><br>
+                        • <strong>Tour Grotte in Barca:</strong> €40 p.p. - PRENOTA su Booking.com<br>
+                        &nbsp;&nbsp;⏰ Migliore: 17:00 per luce dorata<br>
+                        • <strong>Terrazze Panoramiche:</strong> 18:30-19:30 per tramonto<br>
+                        <br>
+                        <strong>🏖️ SALENTO:</strong><br>
+                        • <strong>Grotta Zinzulusa:</strong> €8 p.p., tour guidati 10:00-17:00<br>
+                        &nbsp;&nbsp;📱 Prenotazione consigliata online<br>
+                        • <strong>Le Due Sorelle:</strong> 9:00-11:00 per foto perfette<br>
+                        • <strong>Baia dei Turchi:</strong> Tutto il giorno, meglio mattina<br>
+                        • <strong>Maldive del Salento:</strong> Pomeriggio per luce migliore<br>
+                        <br>
+                        <strong>📷 Tip Foto:</strong> Golden hour (1h prima tramonto) per Instagram
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">📱 App e Servizi Digitali Utili</div>
+                        <div class="route-distance">Facilita il Viaggio</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>🅿️ PARCHEGGI:</strong><br>
+                        • <strong>EasyPark:</strong> Pagamento digitale parcheggi + sconti<br>
+                        • <strong>ParkMan:</strong> Alternative per Polignano centro<br>
+                        <br>
+                        <strong>🍽️ RISTORANTI:</strong><br>
+                        • <strong>TheFork:</strong> Prenotazioni ristoranti<br>
+                        • <strong>Instagram/TikTok:</strong> Cerca hashtag #SalentoCaraibi #PolignanoaMare per ispirazioni food<br>
+                        • <strong>Google Maps:</strong> Orari reali e recensioni aggiornate<br>
+                        <br>
+                        <strong>🌊 MARE E METEO:</strong><br>
+                        • <strong>3BMeteo:</strong> Condizioni mare e vento<br>
+                        • <strong>Windy:</strong> Previsioni onde per spiagge<br>
+                        <br>
+                        <strong>🎫 PRENOTAZIONI:</strong><br>
+                        • <strong>Booking.com:</strong> Tour in barca alle grotte<br>
+                        • <strong>pugliamare.it:</strong> Parcheggio San Vito
+                    </div>
+                </div>
+                
+                <div class="route-card">
+                    <div class="route-header">
+                        <div class="route-name">⚠️ Consigli Pratici Esperti</div>
+                        <div class="route-distance">Evita Problemi</div>
+                    </div>
+                    <div class="route-description">
+                        <strong>🚗 GUIDARE IN PUGLIA:</strong><br>
+                        • Strade strette nei centri storici - parcheggia fuori<br>
+                        • ZTL attive: Alberobello (8-20), Polignano (sempre)<br>
+                        • Autovelox fissi: SS16 e SS172<br>
+                        <br>
+                        <strong>🏖️ SPIAGGE SMART:</strong><br>
+                        • Porta scarpe da scoglio per spiagge rocciose<br>
+                        • Ombrellone: €15-20/giorno (prenota la mattina)<br>
+                        • Docce pubbliche: solo a San Vito e spiagge attrezzate<br>
+                        <br>
+                        <strong>💰 RISPARMIA:</strong><br>
+                        • Acqua: portala da casa (€3-4 in spiaggia)<br>
+                        • Pranzo: panini dal forno locale vs €25 ristorante<br>
+                        • Aperitivo: Happy hour 18-20 con buffet incluso<br>
+                        <br>
+                        <strong>📞 NUMERI UTILI:</strong><br>
+                        • Emergenze: 112<br>
+                        • Polizia Locale Polignano: 080 424 1328<br>
+                        • Tourist Info Alberobello: 080 432 5171
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Budget Tab -->
+        <div id="budget" class="tab-content">
+            <div class="budget-container">
+                <h2 class="budget-title">💰 Budget Modificabile - 5 Giorni per 2 Persone</h2>
+                
+                <div class="budget-summary">
+                    <div class="budget-card budget-accommodation">
+                        <h4>🏨 Alloggio (4 notti)
+                            <button class="add-item-btn" onclick="addBudgetItem('accommodation')">+ Aggiungi</button>
+                        </h4>
+                        <div id="accommodation-items">
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Tipico Resort (1 notte)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="119" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Hotel Novantuno (2 notti)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="314" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Palazzo Mandurino (1 notte)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="95" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="budget-item total-item">
+                            <span class="budget-item-name"><strong>Totale Alloggio</strong></span>
+                            <span class="budget-item-price category-total" id="accommodation-total"><strong>€528.00</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-card budget-food">
+                        <h4>🍽️ Cibo e Bevande
+                            <button class="add-item-btn" onclick="addBudgetItem('food')">+ Aggiungi</button>
+                        </h4>
+                        <div id="food-items">
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Cena Puglianova (2 pers.)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="70" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Pranzi vari (5 giorni)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="150" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Aperitivi">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="60" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Cena Masseria Salento (2 pers.)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="140" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Altre cene/Specialità locali">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="80" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="budget-item total-item">
+                            <span class="budget-item-name"><strong>Totale Cibo</strong></span>
+                            <span class="budget-item-price category-total" id="food-total"><strong>€500.00</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-card budget-activities">
+                        <h4>🎯 Attività e Attrazioni
+                            <button class="add-item-btn" onclick="addBudgetItem('activities')">+ Aggiungi</button>
+                        </h4>
+                        <div id="activities-items">
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Tour in barca grotte (2 pers.)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="80" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Trullo Sovrano ingresso">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="6" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Grotta Zinzulusa tour (2 pers.)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="16" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Parcheggi spiagge Salento">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="25" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Parcheggi custoditi">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="35" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Souvenirs e shopping">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="70" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="budget-item total-item">
+                            <span class="budget-item-name"><strong>Totale Attività</strong></span>
+                            <span class="budget-item-price category-total" id="activities-total"><strong>€232.00</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="budget-card budget-transport">
+                        <h4>🚗 Trasporti
+                            <button class="add-item-btn" onclick="addBudgetItem('transport')">+ Aggiungi</button>
+                        </h4>
+                        <div id="transport-items">
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Carburante (5 giorni + Salento)">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="120" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Parcheggi giornalieri">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="15" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="budget-item editable-item">
+                                <input type="text" class="budget-item-name-input" value="Pedaggi autostrada">
+                                <div class="item-controls">
+                                    <input type="number" class="budget-item-price-input" value="25" min="0" step="1">
+                                    <span class="currency">€</span>
+                                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="budget-item total-item">
+                            <span class="budget-item-name"><strong>Totale Trasporti</strong></span>
+                            <span class="budget-item-price category-total" id="transport-total"><strong>€160.00</strong></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="budget-total">
+                    <h3 id="grand-total">💎 Budget Totale: €1,420.00</h3>
+                    <div class="budget-per-person" id="per-person-total">€710.00 a persona per 5 giorni</div>
+                    <div class="budget-per-day-total" id="per-day-total">€142.00 al giorno a persona</div>
+                </div>
+                
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <h4>💡 Consigli per Risparmiare</h4>
+                    <p>• Prenota la <strong>Masseria in anticipo</strong> per prezzi migliori<br>
+                    • Usa <strong>TheFork</strong> per prenotazioni ristoranti con sconti<br>
+                    • Cerca ispirazioni su <strong>Instagram</strong> e <strong>TikTok</strong> (#SalentoCaraibi #PolignanoaMare)<br>
+                    • Porta snack e acqua per le escursioni nelle spiagge del Salento<br>
+                    • <strong>Parcheggi gratis:</strong> Torre dell'Orso ha parcheggio sterrato gratuito<br>
+                    • Usa app <strong>EasyPark</strong> per parcheggi digitali<br>
+                    • <strong>Benzina:</strong> Rifornisciti prima di arrivare nelle spiagge (prezzi più alti)</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>🎯 Budget Flessibile del Vostro Anniversario (5 giorni)</h4>
+                    <p><strong>Economico:</strong> Salta alcune cene costose e la Masseria per risparmiare €200<br>
+                    <strong>Standard:</strong> Budget attuale perfetto per un anniversario speciale<br>
+                    <strong>Premium:</strong> Aggiungi spa di coppia (€150), cene gourmet extra (€200), escursioni in barca private (€180)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("nav-tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Budget Management Functions
+        function addBudgetItem(category) {
+            const container = document.getElementById(category + '-items');
+            const newItem = document.createElement('div');
+            newItem.className = 'budget-item editable-item';
+            newItem.innerHTML = `
+                <input type="text" class="budget-item-name-input" value="Nuova voce" placeholder="Descrizione...">
+                <div class="item-controls">
+                    <input type="number" class="budget-item-price-input" value="0" min="0" step="0.01">
+                    <span class="currency">€</span>
+                    <button class="delete-item-btn" onclick="deleteBudgetItem(this)">🗑️</button>
+                </div>
+            `;
+            container.appendChild(newItem);
+            
+            // Add event listeners to new inputs
+            const priceInput = newItem.querySelector('.budget-item-price-input');
+            const nameInput = newItem.querySelector('.budget-item-name-input');
+            
+            priceInput.addEventListener('input', updateCategoryTotal);
+            nameInput.addEventListener('blur', updateCategoryTotal);
+            
+            // Focus on the new item
+            nameInput.focus();
+            nameInput.select();
+            
+            updateCategoryTotal();
+        }
+        
+        function deleteBudgetItem(button) {
+            const item = button.closest('.editable-item');
+            const container = item.parentNode;
+            
+            // Add animation before removing
+            item.style.transform = 'translateX(-100%)';
+            item.style.opacity = '0';
+            
+            setTimeout(() => {
+                container.removeChild(item);
+                updateCategoryTotal();
+            }, 300);
+        }
+        
+        function updateCategoryTotal() {
+            const categories = ['accommodation', 'food', 'activities', 'transport'];
+            let grandTotal = 0;
+            
+            categories.forEach(category => {
+                const container = document.getElementById(category + '-items');
+                const priceInputs = container.querySelectorAll('.budget-item-price-input');
+                let categoryTotal = 0;
+                
+                priceInputs.forEach(input => {
+                    categoryTotal += parseFloat(input.value) || 0;
+                });
+                
+                document.getElementById(category + '-total').innerHTML = `<strong>€${categoryTotal.toFixed(2)}</strong>`;
+                grandTotal += categoryTotal;
+            });
+            
+            // Update grand total
+            document.getElementById('grand-total').textContent = `💎 Budget Totale: €${grandTotal.toFixed(2)}`;
+            document.getElementById('per-person-total').textContent = `€${(grandTotal/2).toFixed(2)} a persona per 5 giorni`;
+            document.getElementById('per-day-total').textContent = `€${(grandTotal/2/5).toFixed(2)} al giorno a persona`;
+        }
+        
+        // Initialize budget functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to all existing price inputs
+            const priceInputs = document.querySelectorAll('.budget-item-price-input');
+            priceInputs.forEach(input => {
+                input.addEventListener('input', updateCategoryTotal);
+            });
+            
+            // Add event listeners to all existing name inputs
+            const nameInputs = document.querySelectorAll('.budget-item-name-input');
+            nameInputs.forEach(input => {
+                input.addEventListener('blur', updateCategoryTotal);
+            });
+            
+            // Add interactivity to cards
+            const cards = document.querySelectorAll('.attraction-card, .beach-item, .route-card, .budget-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Initialize totals
+            updateCategoryTotal();
+        });
+    </script>
+</body>
+</html>
